@@ -1,10 +1,10 @@
 # FDE & GTM Engineering
 
-A living knowledge base in Spanish about Forward Deployed Engineering, Go-to-Market, B2B SaaS metrics and product decisions. All examples are hypothetical. Never commit sensitive customer or company information to this public repository.
+A bilingual (English/Spanish) living knowledge base about Forward Deployed Engineering, Go-to-Market, B2B SaaS metrics and product decisions. All examples are hypothetical. Never commit sensitive customer or company information to this public repository.
 
 ## Add a chapter
 
-Content lives in `content/`. Add a Markdown file inside one of the four category folders (filenames are sorted alphabetically). Every chapter starts with:
+Spanish content lives in `content/` and English translations in `content/en/`. Add both language versions using the same category folder and filename (filenames are sorted alphabetically). The build validates translation coverage. Every chapter starts with:
 
 ```markdown
 # Article title
@@ -15,7 +15,11 @@ Content lives in `content/`. Add a Markdown file inside one of the four category
 Article content.
 ```
 
-The navigation, home page, table of contents and search index are generated from these Markdown files automatically. Keep notes in Spanish with standard English SaaS terminology.
+The navigation, home page, table of contents and search index are generated from these Markdown files automatically. Both language versions have their own navigation and search. A language switch links corresponding articles. The Spanish URLs are unchanged; English pages live under `/en/`.
+
+## Equations
+
+Use LaTeX in Markdown: inline math with `$...$` or display math on separate lines between `$$` delimiters. Escape dollar currency amounts as `\$100`. Pandoc renders equations to native MathML without external JavaScript.
 
 ## Local development
 

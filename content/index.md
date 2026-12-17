@@ -1,4 +1,4 @@
-# Engineering for business impact
+# Ingeniería con impacto en el negocio
 <!-- summary: Un manual vivo sobre Forward Deployed Engineering, Go-to-Market y la relación entre producto, ingeniería y negocio. -->
 
 ¿Cómo traducimos una decisión de ingeniería en un resultado medible para el cliente y para el negocio?

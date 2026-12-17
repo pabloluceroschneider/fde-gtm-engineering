@@ -5,38 +5,62 @@
 
 ARR representa ingresos contractuales recurrentes anualizados. No equivale al efectivo cobrado ni a facturación puntual.
 
-`Net New ARR = New ARR + Expansion ARR − Contraction ARR − Churned ARR`
+$$
+\text{Net new ARR} = \text{New ARR} + \text{Expansion ARR} - \text{Contraction ARR} - \text{Churned ARR}
+$$
 
 Todos los términos deben corresponder al mismo periodo.
 
 ## Retención
 
-| Métrica | Fórmula | Qué responde |
-|---|---|---|
-| GRR (Gross Revenue Retention) | (ARR inicial − churn − contraction) / ARR inicial | Cuánto ARR conservamos sin expansión |
-| NRR (Net Revenue Retention) | (ARR inicial − churn − contraction + expansion) / ARR inicial | Cómo cambia el ARR de la cohorte existente |
+**Gross Revenue Retention (GRR):** cuánto ARR conservamos sin expansión.
 
-No incluir clientes nuevos en estas cohortes.
+$$
+\mathrm{GRR} = \frac{\mathrm{ARR}_0-\mathrm{Churn}-\mathrm{Contraction}}{\mathrm{ARR}_0}
+$$
+
+**Net Revenue Retention (NRR):** cómo cambia el ARR de la cohorte existente.
+
+$$
+\mathrm{NRR} = \frac{\mathrm{ARR}_0-\mathrm{Churn}-\mathrm{Contraction}+\mathrm{Expansion}}{\mathrm{ARR}_0}
+$$
+
+ARR₀ es el ARR inicial de la cohorte. Expresar ambos ratios como porcentajes. No incluir clientes nuevos.
 
 ## Margen y costes
 
-`Gross margin = (Revenue − Direct COGS) / Revenue`
+$$
+\text{Gross margin} = \frac{\text{Revenue}-\text{Direct COGS}}{\text{Revenue}}
+$$
 
-`Cost per successful AI workflow = Direct allocated workflow costs / Successful workflows`
+$$
+\text{Coste por workflow exitoso} = \frac{\text{Costes directos asignados al workflow}}{\text{Workflows exitosos}}
+$$
 
 El coste debe incluir trabajo fallido y reintentos atribuibles, no solamente ejecuciones exitosas.
 
 ## Adquisición
 
-- **CAC payback:** coste completo de adquisición / gross profit mensual del cliente o cohorte. Se expresa en meses.
-- **LTV simplificado:** gross profit mensual × vida esperada en meses. Documentar hipótesis de churn, expansión y valor temporal.
+**CAC payback**, expresado en meses:
+
+$$
+\text{CAC payback} \approx \frac{\text{Coste completo de adquisición}}{\text{Gross profit mensual}}
+$$
+
+**LTV simplificado:**
+
+$$
+\mathrm{LTV} \approx \text{Gross profit mensual} \times \text{Vida esperada (meses)}
+$$
+
+Documentar hipótesis de churn, expansión y valor temporal.
 
 ## Ejercicio
 
-Cohorte inicial hipotética de $200k ARR. Churn $20k; contraction $10k; expansion $40k.
+Cohorte inicial hipotética de \$200k ARR. Churn \$20k; contraction \$10k; expansion \$40k.
 
 - GRR = 85%.
 - NRR = 105%.
-- ARR final de la cohorte = $210k.
+- ARR final de la cohorte = \$210k.
 
 Puede coexistir un NRR superior al 100% con pérdidas de clientes o contracción.

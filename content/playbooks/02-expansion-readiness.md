@@ -20,7 +20,11 @@ Ejemplo provisional, no calibrado:
 | Satisfacción | 10% |
 | Necesidad adicional validada | 10% |
 
-Documentar denominadores y ventanas. Reportar cobertura y confianza. No convertir datos faltantes en ceros. Buying readiness, margen y riesgo pueden actuar como condiciones para avanzar.
+$$
+S = \sum_{i=1}^{6}w_i s_i
+$$
+
+Cada señal $s_i$ se normaliza entre 0 y 100 y los pesos $w_i$ suman 1. Documentar denominadores y ventanas. Reportar cobertura y confianza. No convertir datos faltantes en ceros. Buying readiness, margen y riesgo pueden actuar como condiciones para avanzar.
 
 **Importante:** 80/100 en esta heurística no significa 80% de probabilidad de cierre.
 

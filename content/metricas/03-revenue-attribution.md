@@ -23,6 +23,16 @@ No sumar el mismo deal varias veces por tener múltiples assets o interacciones.
 2. Identificar selection bias, leakage, survivorship y causalidad inversa.
 3. Si es factible, asignar la intervención aleatoriamente, definir antes el outcome y medir incertidumbre.
 
-Ejemplo hipotético: un lift causal absoluto de 10 puntos porcentuales × 100 oportunidades elegibles × $50k ARR medio = $500k de ARR incremental estimado, bajo supuestos de valor contractual comparable y ausencia de desplazamiento.
+$$
+\Delta\mathrm{ARR} \approx \Delta p_{\mathrm{win}} \times N_{\mathrm{elegibles}} \times \overline{\mathrm{ARR}}
+$$
+
+Ejemplo hipotético: un lift causal absoluto de 10 puntos porcentuales, 100 oportunidades elegibles y \$50k ARR medio.
+
+$$
+0.10 \times 100 \times 50{,}000 = 500{,}000\;\mathrm{USD}
+$$
+
+Esto estima \$500k de ARR incremental, bajo supuestos de valor contractual comparable y ausencia de desplazamiento.
 
 Observar que las oportunidades que usan una feature cierran más no demuestra que esa feature produjo el lift.

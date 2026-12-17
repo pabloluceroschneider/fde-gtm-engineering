@@ -3,7 +3,9 @@
 
 ## Valor esperado
 
-`Expected incremental ARR = P(close within window) × Incremental ARR if closed`
+$$
+\mathbb{E}[\Delta\mathrm{ARR}] = P(\text{cierre en la ventana})\times\Delta\mathrm{ARR}_{\text{si cierra}}
+$$
 
 La probabilidad debe provenir de cohortes calibradas o de escenarios explícitamente hipotéticos. No sustituirla por un expansion score.
 
@@ -13,11 +15,15 @@ Tres oportunidades hipotéticas:
 
 | Cliente | Prob. | ARR adicional | Expected ARR | Horas | Exp. ARR/h |
 |---|---:|---:|---:|---:|---:|
-| A | 90% | $10k | $9k | 2 | $4.500 |
-| B | 60% | $50k | $30k | 10 | $3.000 |
-| C | 30% | $150k | $45k | 40 | $1.125 |
+| A | 90% | \$10k | \$9k | 2 | \$4.500 |
+| B | 60% | \$50k | \$30k | 10 | \$3.000 |
+| C | 30% | \$150k | \$45k | 40 | \$1.125 |
 
-C maximiza el ARR esperado individual. A maximiza el ARR por hora. La decisión cambia según la capacidad y las restricciones: con 12h disponibles, A + B es factible y suma $39k de ARR esperado.
+$$
+\text{ARR esperado por hora} = \frac{\mathbb{E}[\Delta\mathrm{ARR}]}{\text{Horas requeridas}}
+$$
+
+C maximiza el ARR esperado individual. A maximiza el ARR por hora. La decisión cambia según la capacidad y las restricciones: con 12h disponibles, A + B es factible y suma \$39k de ARR esperado.
 
 ## Ir más allá de ARR/h
 

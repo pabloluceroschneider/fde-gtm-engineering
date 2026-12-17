@@ -29,7 +29,7 @@
       .filter(({p}) => terms.every(t => normalize([p.title,p.summary,p.body].join(' ')).includes(t)))
       .sort((a,b) => b.score-a.score);
     if (!matches.length) {
-      const empty = document.createElement('p'); empty.className = 'no-results'; empty.textContent = 'No se encontraron artículos.'; results.append(empty);
+      const empty = document.createElement('p'); empty.className = 'no-results'; empty.textContent = document.body.dataset.empty; results.append(empty);
     }
     for (const {p} of matches) {
       const a = document.createElement('a'); a.href = base+p.path; a.className = 'search-result';

@@ -3,21 +3,29 @@
 
 ## Capacidad liberada
 
-`Hours freed = Completed tasks × (Manual time − Assisted human time)`
+$$
+\text{Horas liberadas} = N \times (t_{\text{manual}}-t_{\text{asistido}})
+$$
 
-Ajustar por calidad, retrabajo y tareas realmente comparables.
+Aquí N es el número de tareas completadas y ambos tiempos miden esfuerzo humano en horas por tarea. Ajustar por calidad, retrabajo y tareas realmente comparables.
 
-`Estimated capacity value = Hours freed × Loaded hourly cost`
+$$
+\text{Valor estimado de capacidad} = \text{Horas liberadas} \times \text{Coste laboral por hora}
+$$
 
 El loaded hourly cost incluye costes laborales relevantes, no necesariamente solo el salario.
 
 ## Beneficio y ROI
 
-`Net benefit = Attributable monetized benefits − Total incremental cost`
+$$
+\text{Beneficio neto} = \text{Beneficios monetizados atribuibles} - \text{Coste incremental total}
+$$
 
-`ROI = Net benefit / Total incremental cost`
+$$
+\mathrm{ROI} = \frac{\text{Beneficio neto}}{\text{Coste incremental total}}
+$$
 
-Incluir suscripción, implementación, change management y otros costes incrementales. Si el resultado es comercial, usar contribution margin incremental cuando sea posible.
+Expresar el ROI como porcentaje. Incluir suscripción, implementación, change management y otros costes incrementales. Si el resultado es comercial, usar contribution margin incremental cuando sea posible.
 
 ## Ejemplo: AI Interviews
 
@@ -28,12 +36,16 @@ Ejemplo hipotético para un periodo mensual:
 | Entrevistas completadas | 100 |
 | Tiempo humano liberado por entrevista | 55 min |
 | Capacidad liberada | 91,7 h |
-| Coste laboral por hora | $40 |
-| Valor estimado de capacidad | $3.667 |
-| Coste incremental asumido | $1.000 |
+| Coste laboral por hora | \$40 |
+| Valor estimado de capacidad | \$3.667 |
+| Coste incremental asumido | \$1.000 |
 | ROI estimado | 267% |
 
-El cálculo depende de que la capacidad liberada pueda aprovecharse. Si el cliente no reduce gasto ni reutiliza el tiempo en actividades valiosas, no corresponde afirmar $3.667 de ahorro efectivo.
+$$
+\frac{3667-1000}{1000}\times100\% \approx 267\%
+$$
+
+El cálculo depende de que la capacidad liberada pueda aprovecharse. Si el cliente no reduce gasto ni reutiliza el tiempo en actividades valiosas, no corresponde afirmar \$3.667 de ahorro efectivo.
 
 ## Evidencia necesaria
 
