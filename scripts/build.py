@@ -41,7 +41,7 @@ UI = {
 }
 REPO = "https://github.com/pabloluceroschneider/fde-gtm-engineering"
 LANG_ROOTS = {"es": ROOT / "content", "en": ROOT / "content" / "en"}
-PREFIX = {"es": "", "en": "en/"}
+PREFIX = {"en": "", "es": "es/"}
 
 
 def esc(s):
@@ -86,7 +86,9 @@ def collect_pages(lang):
     return [home]+articles
 
 
-def build_language(lang, all_pages):
+def build_language(lang, all_pages, output_prefix=None):
+    # Keep legacy English URLs as fully functional aliases, without duplicating Markdown.
+    output_prefix = PREFIX[lang] if output_prefix is None else output_prefix
     ui=UI[lang]
     home=all_pages[0]
     articles=all_pages[1:]
@@ -96,13 +98,13 @@ def build_language(lang, all_pages):
     search_json=json.dumps(search,ensure_ascii=False).replace("<","\\u003c")
     for p in all_pages:
         # base resolves paths within the language; asset_base resolves to the site root.
-        base="../" if p["group"] else "./"
-        asset_base=("../" if lang=="en" else "") + ("../" if p["group"] else "")
+        asset_base=("../" if output_prefix else "") + ("../" if p["group"] else "")
         asset_base=asset_base or "./"
+        base=asset_base+PREFIX[lang]
         other_lang="en" if lang=="es" else "es"
         alternates={l: asset_base+PREFIX[l]+p["path"] for l in UI}
         switch=""
-        for l in ("es","en"):
+        for l in ("en","es"):
             current=' aria-current="true"' if l==lang else ""
             cls=" active" if l==lang else ""
             name="Español" if l=="es" else "English"
@@ -137,6 +139,7 @@ def build_language(lang, all_pages):
         content=f"""<!doctype html>
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} · FDE &amp; GTM Engineering</title><meta name="description" content="{esc(p["summary"])}">
+<link rel="canonical" href="{esc(alternates[lang])}">
 <link rel="alternate" hreflang="{other_lang}" href="{esc(alternates[other_lang])}">
 <link rel="stylesheet" href="{asset_base}assets/styles.css"><script defer src="{asset_base}assets/app.js"></script></head>
 <body data-base="{base}" data-empty="{esc(ui["empty"])}">
@@ -145,7 +148,7 @@ def build_language(lang, all_pages):
 <div class="shell"><aside class="sidebar" id="sidebar"><div class="search-wrap"><label class="sr" for="search">{ui["search_label"]}</label><input id="search" type="search" placeholder="{ui["search_placeholder"]}" autocomplete="off"><span class="shortcut">/</span></div><div id="search-results" hidden aria-live="polite"></div><nav id="nav" aria-label="{ui["chapters"]}">{nav}</nav></aside>
 <div class="workspace"><main id="main" class="content {"home" if p is home else ""}"><div class="breadcrumb"><a href="{base}index.html">{ui["knowledge"]}</a><span>/</span>{esc(group)}</div><header class="article-header"><h1>{title}</h1><p>{esc(p["summary"])}</p></header>{main}{nextprev}<footer><span>FDE &amp; GTM Engineering</span><a href="{REPO}/blob/master/{esc(p["source"])}">{ui["source"]} ↗</a></footer></main>{toc}</div></div>
 <script id="search-data" type="application/json">{search_json}</script></body></html>"""
-        target=OUT/PREFIX[lang]/p["path"]
+        target=OUT/output_prefix/p["path"]
         target.parent.mkdir(parents=True,exist_ok=True)
         target.write_text(content,encoding="utf-8")
 
@@ -165,7 +168,8 @@ def build():
     (OUT/".nojekyll").write_text("")
     for lang in UI:
         build_language(lang,pages[lang])
-    print(f"Built {sum(len(p) for p in pages.values())} Markdown pages (ES/EN) into {OUT}")
+    build_language("en", pages["en"], output_prefix="en/")
+    print(f"Built {sum(len(p) for p in pages.values())} Markdown pages (EN/ES), plus {len(pages['en'])} legacy English aliases, into {OUT}")
 
 
 if __name__=="__main__":

@@ -15,7 +15,7 @@ Spanish content lives in `content/` and English translations in `content/en/`. A
 Article content.
 ```
 
-The navigation, home page, table of contents and search index are generated from these Markdown files automatically. Both language versions have their own navigation and search. A language switch links corresponding articles. The Spanish URLs are unchanged; English pages live under `/en/`.
+The navigation, home page, table of contents and search index are generated from these Markdown files automatically. Both language versions have their own navigation and search. A language switch links corresponding articles. English is the default at the site root; Spanish pages live under `/es/`. Existing `/en/` links continue to work as English aliases.
 
 ## Equations
 
